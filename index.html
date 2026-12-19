@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melhor Amigo da Camila - Aylla</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{margin:0;background:#fff0f6;color:#4a2c3a;overflow-x:hidden}
+header{background:linear-gradient(135deg,#ff8fc0,#ffb3d9,#ffd6ea);padding:22px 16px 14px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 4px 20px rgba(255,143,192,.4)}
+h1{margin:0;font-size:22px;color:#7a1746}
+p.sub{margin:6px 0 0;font-size:13px;opacity:.8}
+.aylla-box{display:flex;gap:12px;align-items:center;background:white;margin:14px;border-radius:20px;padding:14px;box-shadow:0 4px 15px rgba(0,0,0,.06);border:2px solid #ffd6ea}
+.bunny{font-size:64px;line-height:1;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.aylla-text{flex:1}
+.aylla-text b{color:#d63384}
+#ayllaMsg{font-size:15px;line-height:1.4;min-height:44px}
+.btn-aylla{background:#ff5fa8;color:white;border:none;padding:8px 12px;border-radius:20px;font-weight:700;margin-top:6px;cursor:pointer}
+.sos{background:#ff2e7e;color:white;border:none;width:calc(100% - 28px);margin:0 14px;padding:18px;border-radius:22px;font-size:19px;font-weight:900;letter-spacing:.5px;box-shadow:0 6px 20px rgba(255,46,126,.4);cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:white;border:2px solid #ffe0ef;border-radius:20px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.card span{font-size:32px;display:block}
+.card b{display:block;margin-top:6px;font-size:14px}
+.card small{font-size:11px;opacity:.7}
+.section{display:none;padding:14px}
+.section.active{display:block}
+.back{background:#fff;border:2px solid #ff8fc0;color:#d63384;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+.breath-circle{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffb3d9,#ff5fa8);margin:22px auto;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:20px;text-align:center;transition:all 1s;box-shadow:0 0 0 12px #fff0f6,0 0 30px rgba(255,95,168,.5)}
+.breath-circle.big{transform:scale(1.25)}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.controls button,.big-btn{background:#ff5fa8;color:white;border:none;padding:12px 18px;border-radius:20px;font-weight:800;cursor:pointer}
+.big-btn{width:100%;margin-top:12px}
+.positive{background:#fff7fb;border:2px dashed #ff8fc0;padding:16px;border-radius:16px;text-align:center;font-size:18px;font-weight:700;color:#a4135c;margin:14px 0}
+.bubble-area{height:320px;background:#e8f8ff;border-radius:20px;position:relative;overflow:hidden;border:2px solid #bdeaff}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#aeeaff,#5fc8ff);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 -6px 10px rgba(255,255,255,.6);animation:float 3s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.color-box{height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:white;text-shadow:0 2px 4px rgba(0,0,0,.3);margin:12px 0}
+.color-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.color-btns button{padding:14px;border-radius:14px;border:2px solid #eee;font-weight:800;cursor:pointer}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mem{aspect-ratio:1;background:#ffd6ea;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:2px solid white}
+.mem.open{background:white}
+.paint{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.paint div{aspect-ratio:1;border-radius:10px;cursor:pointer;border:2px solid white;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.palette{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.palette button{width:36px;height:36px;border-radius:50%;border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+textarea{width:100%;border:2px solid #ffd6ea;border-radius:14px;padding:12px;min-height:80px}
+input{width:100%;padding:12px;border:2px solid #ffd6ea;border-radius:14px;margin:6px 0}
+.footer{text-align:center;font-size:11px;opacity:.6;padding:14px}
+.count{font-size:64px;text-align:center;font-weight:900;color:#ff2e7e}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌸 Melhor Amigo da Camila 🌸</h1>
+<p class="sub">Feito com amor, pra você nunca se sentir sozinha</p>
+</header>
+
+<div class="aylla-box">
+<div class="bunny">🐰</div>
+<div class="aylla-text">
+<b>Aylla - sua coelhinha 💖</b>
+<div id="ayllaMsg">Oi Camila! Eu sou a Aylla, sua melhor amiga. Eu tô aqui com você, tá? Respira comigo, devagar... vai passar.</div>
+<button class="btn-aylla" onclick="ayllaFala()">💬 Falar com a Aylla</button>
+</div>
+</div>
+
+<button class="sos" onclick="show('sos')">🆘 TÔ EM CRISE, ME AJUDA!</button>
+
+<div id="home" class="section active">
+<div class="grid">
+<div class="card" onclick="show('sos')"><span>🫁</span><b>Respirar com Aylla</b><small>4s inspira • 6s solta</small></div>
+<div class="card" onclick="show('bolha')"><span>🫧</span><b>Estourar Bolhas</b><small>Pra ocupar a mão</small></div>
+<div class="card" onclick="show('grounding')"><span>🌍</span><b>5-4-3-2-1</b><small>Volta pro agora</small></div>
+<div class="card" onclick="show('cores')"><span>🎨</span><b>Jogo das Cores</b><small>Distrai a mente</small></div>
+<div class="card" onclick="show('memoria')"><span>🧠</span><b>Memória Calma</b><small>Sem pressa, sem perder</small></div>
+<div class="card" onclick="show('colorir')"><span>🖌️</span><b>Colorir</b><small>Relaxa e acalma</small></div>
+<div class="card" onclick="show('sons')"><span>🎧</span><b>Sons Calmos</b><small>Chuva, mar, noite</small></div>
+<div class="card" onclick="show('diario')"><span>📓</span><b>Diário da Camila</b><small>O que ajudou hoje?</small></div>
+</div>
+<div class="positive" id="fraseDia">✨ Você é mais forte do que essa ansiedade. Isso é só uma onda, e onda passa. ✨</div>
+<button class="big-btn" onclick="novaFrase()">💖 Nova palavra positiva</button>
+</div>
+
+<!-- SOS -->
+<div id="sos" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🆘 Calma, Camila. A Aylla tá aqui.</h2>
+<p>Vamos fazer juntas, bem devagar. Não tem pressa.</p>
+<div class="breath-circle" id="breathCircle">Respira<br>comigo</div>
+<p style="text-align:center;font-weight:700" id="breathText">Aperta começar e segue a bolinha</p>
+<div class="controls">
+<button onclick="startBreath()">▶ Começar Respiração</button>
+<button onclick="startCountdown()">⏱️ Contagem 60s</button>
+</div>
+<div class="count" id="countNum" style="display:none">60</div>
+<div class="positive" id="sosFrase">Você não está sozinha. Seu marido te ama e a Aylla tá aqui. Vai passar, prometo.</div>
+<button class="big-btn" onclick="novaFraseSOS()">💬 Aylla, fala mais comigo</button>
+<h3>🫁 Passo a passo da crise:</h3>
+<p>1. Pés no chão, sente o chão<br>2. Segura um gelo ou lava o rosto com água fria<br>3. Respira com a bolinha 5 vezes<br>4. Estoura bolhas até o coração acalmar</p>
+<button class="big-btn" onclick="show('bolha')">Ir estourar bolhas 🫧</button>
+</div>
+
+<!-- BOLHAS -->
+<div id="bolha" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🫧 Estourar Bolhas</h2>
+<p>Estouradas: <b id="popCount">0</b> • Sem pressa, só aperta e solta.</p>
+<div class="bubble-area" id="bubbleArea"></div>
+<button class="big-btn" onclick="criarBolhas()">✨ Mais bolhas</button>
+</div>
+
+<!-- GROUNDING -->
+<div id="grounding" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🌍 Técnica 5-4-3-2-1</h2>
+<p id="groundText">Vamos voltar pro agora, juntas. Aperta em começar.</p>
+<div class="positive" id="groundStep">Pronta?</div>
+<button class="big-btn" onclick="nextGround()">➡️ Próximo passo</button>
+<button class="big-btn" style="background:#ffb3d9" onclick="resetGround()">🔄 Começar de novo</button>
+</div>
+
+<!-- CORES -->
+<div id="cores" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🎨 Jogo das Cores</h2>
+<p>Acertos: <b id="scoreCores">0</b> • Olha a cor da caixa e clica no nome certo, sem pressa.</p>
+<div class="color-box" id="colorBox">ROSA</div>
+<div class="color-btns" id="colorBtns"></div>
+<button class="big-btn" onclick="novaCor()">Nova cor</button>
+</div>
+
+<!-- MEMORIA -->
+<div id="memoria" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🧠 Memória Calma</h2>
+<p>Encontra os pares. Sem tempo, sem erro. Só por diversão.</p>
+<p>Pares: <b id="pares">0</b>/8</p>
+<div class="memory" id="memoryGrid"></div>
+<button class="big-btn" onclick="initMemory()">🔄 Novo jogo</button>
+</div>
+
+<!-- COLORIR -->
+<div id="colorir" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🖌️ Colorir pra acalmar</h2>
+<p>Escolhe uma cor e toca nos quadradinhos. Faz o desenho que quiser.</p>
+<div class="palette" id="palette"></div>
+<div class="paint" id="paintGrid"></div>
+<button class="big-btn" onclick="initPaint()">Limpar desenho</button>
+</div>
+
+<!-- SONS -->
+<div id="sons" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>🎧 Sons que acalmam</h2>
+<p>Clica e deixa tocando. Usa fone se puder.</p>
+<div class="grid">
+<div class="card" onclick="playSound('chuva')"><span>🌧️</span><b>Chuva</b></div>
+<div class="card" onclick="playSound('mar')"><span>🌊</span><b>Mar</b></div>
+<div class="card" onclick="playSound('noite')"><span>🌙</span><b>Noite</b></div>
+<div class="card" onclick="playSound('floresta')"><span>🌳</span><b>Floresta</b></div>
+</div>
+<div class="positive" id="soundMsg">Escolhe um som pra Aylla colocar pra você.</div>
+<button class="big-btn" onclick="stopSound()">⏹️ Parar som</button>
+</div>
+
+<!-- DIARIO -->
+<div id="diario" class="section">
+<button class="back" onclick="show('home')">← Voltar</button>
+<h2>📓 Diário da Camila</h2>
+<p>Escreve o que sentiu e o que ajudou. Isso vai te mostrar que você sempre consegue passar.</p>
+<input id="diarioData" type="date">
+<textarea id="diarioTexto" placeholder="Hoje eu senti... O que me ajudou foi..."></textarea>
+<button class="big-btn" onclick="salvarDiario()">💖 Salvar no meu diário</button>
+<div id="diarioLista"></div>
+</div>
+
+<div class="footer">Feito com amor pelo seu marido • Melhor Amigo da Camila 💖<br>Este app é um apoio, não substitui acompanhamento com psicólogo ou médico.</div>
+
+<script>
+const frases=[
+"Oi Camila, eu sou a Aylla. Respira devagar comigo... inspira... solta... você tá indo muito bem.",
+"Camila, isso vai passar. Já passou outras vezes e vai passar de novo. Eu acredito em você.",
+"Você é amada, você é forte, você não está sozinha. Seu marido tá aqui por você.",
+"Respira comigo: 4 segundos pra dentro... 6 pra fora... devagar... isso, assim mesmo.",
+"Não precisa lutar contra a ansiedade, só deixa ela passar como uma onda. Eu seguro sua mão.",
+"Você tá segura agora. Olha pra volta, sente seus pés no chão. Eu tô aqui.",
+"Camila, você já venceu tantas crises. Essa é só mais uma, e você vai vencer também.",
+"Fecha os olhos e imagina um lugar calmo. Eu tô do seu lado, como sua melhor amiga.",
+"Não tem nada de errado com você. Seu corpo só tá tentando te proteger. Vamos acalmar ele juntas.",
+"Você é a pessoa mais corajosa que eu conheço. Respira, que eu tô aqui."
+];
+function ayllaFala(){
+  const m = frases[Math.floor(Math.random()*frases.length)];
+  document.getElementById('ayllaMsg').innerText = m;
+  speak(m);
+}
+function novaFrase(){
+  document.getElementById('fraseDia').innerText = "✨ " + frases[Math.floor(Math.random()*frases.length)] + " ✨";
+}
+function novaFraseSOS(){
+  const m = frases[Math.floor(Math.random()*frases.length)];
+  document.getElementById('sosFrase').innerText = m;
+  speak(m);
+}
+function speak(text){
+  try{ const u = new SpeechSynthesisUtterance(text); u.lang='pt-BR'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
+}
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='bolha') criarBolhas();
+  if(id==='cores') novaCor();
+  if(id==='memoria') initMemory();
+  if(id==='colorir') initPaint();
+}
+// Respiração
+let breathTimer=null, breathCount=0;
+function startBreath(){
+  clearInterval(breathTimer);
+  breathCount=0;
+  const c=document.getElementById('breathCircle');
+  const t=document.getElementById('breathText');
+  let fase='in';
+  t.innerText="Inspira... 4 segundos";
+  c.classList.add('big'); c.innerHTML="Inspira...<br>4";
+  speak("Inspira devagar, Camila");
+  breathTimer=setInterval(()=>{
+    if(fase==='in'){ fase='out'; c.classList.remove('big'); c.innerHTML="Solta...<br>6"; t.innerText="Solta bem devagar... 6 segundos"; speak("Solta devagar"); }
+    else{ fase='in'; breathCount++; c.classList.add('big'); c.innerHTML="Inspira...<br>4"; t.innerText=`Muito bem! Respiração ${breathCount+1} - Inspira...`; if(breathCount>=5){clearInterval(breathTimer); t.innerText="Perfeito, Camila! Você conseguiu. Como você tá se sentindo?"; c.innerHTML="Você<br>conseguiu! 💖"; speak("Você conseguiu, Camila! Tô muito orgulhosa de você."); } else speak("Inspira de novo"); }
+  },4000);
+}
+// Contagem
+function startCountdown(){
+  let n=60; const el=document.getElementById('countNum'); el.style.display='block'; el.innerText=n;
+  const iv=setInterval(()=>{ n--; el.innerText=n; if(n%10===0) speak(n+" segundos"); if(n<=0){clearInterval(iv); el.innerText="Passou! 💖"; speak("Passou, Camila. Você conseguiu!");}},1000);
+}
+// Bolhas
+let pops=0;
+function criarBolhas(){
+  const area=document.getElementById('bubbleArea'); area.innerHTML='';
+  const emojis=['💖','🌸','🐰','✨','💗','🦋'];
+  for(let i=0;i<14;i++){
+    const b=document.createElement('div'); b.className='bubble';
+    const s=42+Math.random()*38; b.style.width=s+'px'; b.style.height=s+'px';
+    b.style.left=Math.random()*85+'%'; b.style.top=Math.random()*80+'%';
+    b.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    b.onclick=()=>{ pops++; document.getElementById('popCount').innerText=pops; b.style.transform='scale(1.6)'; b.style.opacity='0'; setTimeout(()=>b.remove(),200); if(pops%10===0) speak("Isso, Camila! Continua, tá indo muito bem."); };
+    area.appendChild(b);
+  }
+}
+// Grounding
+const grounds=[
+"👀 5 COISAS QUE VOCÊ VÊ: Olha em volta e fala 5 coisas. Ex: celular, parede, cama, porta, luz.",
+"✋ 4 COISAS QUE VOCÊ TOCA: Toca em 4 coisas. Sente a textura. Roupa, coberta, cabelo, mesa.",
+"👂 3 COISAS QUE VOCÊ OUVE: Presta atenção. Respiração, ventilador, carro lá fora...",
+"👃 2 COISAS QUE VOCÊ CHEIRA: Cheira o seu perfume, o sabonete, o ar.",
+"👅 1 COISA QUE VOCÊ PROVA: Toma um gole de água bem devagar. Sente o gosto.",
+"💖 Pronto! Você voltou pro agora. Respira fundo. A Aylla tá muito orgulhosa de você!"
+];
+let gIdx=-1;
+function nextGround(){
+  gIdx++; if(gIdx>=grounds.length) gIdx=grounds.length-1;
+  document.getElementById('groundStep').innerText=grounds[gIdx];
+  document.getElementById('groundText').innerText=`Passo ${gIdx+1} de 6`;
+  speak(grounds[gIdx]);
+}
+function resetGround(){ gIdx=-1; nextGround(); }
+// Cores
+const coresLista=[{nome:'ROSA',cor:'#ff5fa8'},{nome:'AZUL',cor:'#3b82f6'},{nome:'VERDE',cor:'#22c55e'},{nome:'ROXO',cor:'#a855f7'},{nome:'LARANJA',cor:'#f97316'},{nome:'VERMELHO',cor:'#ef4444'}];
+let corAtual=null, scoreC=0;
+function novaCor(){
+  corAtual=coresLista[Math.floor(Math.random()*coresLista.length)];
+  const box=document.getElementById('colorBox'); box.style.background=corAtual.cor; box.innerText=corAtual.nome;
+  const btns=document.getElementById('colorBtns'); btns.innerHTML='';
+  const embaralhado=[...coresLista].sort(()=>Math.random()-.5).slice(0,4);
+  if(!embaralhado.includes(corAtual)) embaralhado[0]=corAtual;
+  embaralhado.sort(()=>Math.random()-.5).forEach(c=>{
+    const b=document.createElement('button'); b.innerText=c.nome; b.onclick=()=>{ if(c.nome===corAtual.nome){scoreC++; document.getElementById('scoreCores').innerText=scoreC; speak("Isso mesmo, Camila! Você acertou!"); novaCor();} else { speak("Quase! Tenta de novo, sem pressa."); } };
+    btns.appendChild(b);
+  });
+}
+// Memória
+let memFirst=null, memLock=false, paresCount=0;
+function initMemory(){
+  const emojis=['🐰','🌸','💖','🦋','🌙','⭐','🍓','🐱'];
+  const deck=[...emojis,...emojis].sort(()=>Math.random()-.5);
+  const grid=document.getElementById('memoryGrid'); grid.innerHTML=''; paresCount=0; document.getElementById('pares').innerText='0'; memFirst=null;
+  deck.forEach(e=>{
+    const d=document.createElement('div'); d.className='mem'; d.innerText='?';
+    d.onclick=()=>{
+      if(memLock||d.classList.contains('open')) return;
+      d.classList.add('open'); d.innerText=e;
+      if(!memFirst){ memFirst=d; }
+      else{
+        if(memFirst.innerText===e){ paresCount++; document.getElementById('pares').innerText=paresCount; memFirst=null; if(paresCount===8) speak("Você conseguiu, Camila! Que memória boa!"); }
+        else{ memLock=true; const f=memFirst; memFirst=null; setTimeout(()=>{d.classList.remove('open'); d.innerText='?'; f.classList.remove('open'); f.innerText='?'; memLock=false;},700); }
+      }
+    };
+    grid.appendChild(d);
+  });
+}
+// Colorir
+let corPintar='#ff5fa8';
+function initPaint(){
+  const pal=document.getElementById('palette'); pal.innerHTML='';
+  ['#ff5fa8','#a855f7','#3b82f6','#22c55e','#facc15','#f97316','#ffffff','#4a2c3a'].forEach(c=>{
+    const b=document.createElement('button'); b.style.background=c; b.onclick=()=>{corPintar=c;}; pal.appendChild(b);
+  });
+  const grid=document.getElementById('paintGrid'); grid.innerHTML='';
+  for(let i=0;i<36;i++){ const d=document.createElement('div'); d.style.background='#fff7fb'; d.onclick=()=>{d.style.background=corPintar;}; grid.appendChild(d); }
+}
+// Sons
+let audioCtx=null, audioOsc=null;
+function playSound(tipo){
+  stopSound();
+  document.getElementById('soundMsg').innerText = tipo==='chuva' ? '🌧️ Chuva caindo... fecha os olhos e respira.' : tipo==='mar' ? '🌊 Onda indo e vindo... igual sua ansiedade, vai e vem.' : tipo==='noite' ? '🌙 Noite calma... tudo tranquilo agora.' : '🌳 Floresta calma... só o vento nas folhas.';
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const bufferSize=audioCtx.sampleRate*2; const buffer=audioCtx.createBuffer(1,bufferSize,audioCtx.sampleRate); const data=buffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++){ data[i]=Math.random()*2-1; }
+    const noise=audioCtx.createBufferSource(); noise.buffer=buffer; noise.loop=true;
+    const filter=audioCtx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value = tipo==='chuva'?800: tipo==='mar'?400:600;
+    const gain=audioCtx.createGain(); gain.gain.value=0.08;
+    noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noise.start();
+    audioOsc=noise;
+  }catch(e){}
+}
+function stopSound(){ try{ if(audioOsc) audioOsc.stop(); if(audioCtx) audioCtx.close(); }catch(e){} audioOsc=null; }
+// Diário
+function salvarDiario(){
+  const data=document.getElementById('diarioData').value || new Date().toLocaleDateString('pt-BR');
+  const txt=document.getElementById('diarioTexto').value;
+  if(!txt) return alert('Escreve um pouquinho primeiro, Camila 💖');
+  const div=document.createElement('div'); div.style.cssText='background:white;padding:12px;border-radius:14px;margin-top:10px;border:1px solid #ffd6ea';
+  div.innerHTML=`<b>${data}</b><br>${txt.replace(/\n/g,'<br>')}`;
+  document.getElementById('diarioLista').prepend(div);
+  document.getElementById('diarioTexto').value='';
+  speak("Salvo, Camila. Você é muito corajosa por escrever isso.");
+}
+document.getElementById('diarioData').valueAsDate
